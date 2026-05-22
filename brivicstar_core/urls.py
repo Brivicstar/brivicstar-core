@@ -1,22 +1,30 @@
-"""
-URL configuration for brivicstar_core project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/6.0/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
+from django.http import JsonResponse
+
+# Simple API root view for the base URL
+def api_root(request):
+    return JsonResponse({
+        "corporate_parent": "Brivic Star Enterprises",
+        "status": "Online and Operational",
+        "ecosystem_arms": {
+            "b2b_consulting": "NextGen Edu Services Engine Active",
+            "online_institute": "TEM Academy Routing Active",
+            "vocational_laboratory": "SkillSnack Engine Active"
+        },
+        "version": "6.0"
+    })
 
 urlpatterns = [
+    # Master Admin Portal Panel
     path('admin/', admin.site.urls),
+    
+    # Base URL Landing View API
+    path('', api_root, name='api-root'),
+    
+    # Decoupled App Endpoints for future frontend connection
+    # path('api/v1/accounts/', include('accounts.urls')),
+    # path('api/v1/nextgen/', include('nextgen_b2b.urls')),
+    # path('api/v1/tem-academy/', include('tem_academy.urls')),
+    # path('api/v1/skillsnack/', include('skillsnack.urls')),
 ]
